@@ -1,0 +1,190 @@
+const robots = [
+    {
+        name: "TITAN",
+        hp: 1500,
+        damage: 180,
+        icon: "🤖",
+        image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600"
+    },
+    {
+        name: "PHANTOM",
+        hp: 1100,
+        damage: 260,
+        icon: "👾",
+        image: "https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=600"
+    },
+    {
+        name: "GUARDIAN",
+        hp: 1900,
+        damage: 150,
+        icon: "🦾",
+        image: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600"
+    },
+    {
+        name: "DESTROYER",
+        hp: 1300,
+        damage: 280,
+        icon: "⚙️",
+        image: "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=600"
+    },
+    {
+        name: "WARRIOR",
+        hp: 1600,
+        damage: 210,
+        icon: "🦿",
+        image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600"
+    },
+    {
+        name: "SHADOW",
+        hp: 1000,
+        damage: 300,
+        icon: "🤖",
+        image: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600"
+    }
+];
+
+let selected = 0;
+let playerHealth = robots[0].hp;
+let enemyHealth = 1500;
+let playing = false;
+let finished = false;
+let wins = 0;
+
+const robotGrid = document.getElementById("robotGrid");
+
+function renderRobots() {
+    robotGrid.innerHTML = "";
+
+    robots.forEach((robot, index) => {
+        const card = document.createElement("div");
+
+        card.className = "robot-card" +
+            (selected === index ? " selected" : "");
+
+        card.innerHTML = `
+            <img class="robot-image"
+                 src="${robot.image}"
+                 alt="${robot.name}"
+                 onerror="this.style.display='none'">
+
+            <div class="robot-info">
+                <h3>${robot.name}</h3>
+                <p>HP: ${robot.hp}<br>
+                DAMAGE: ${robot.damage}</p>
+                <button>Select Robot</button>
+            </div>
+        `;
+
+        card.querySelector("button").addEventListener("click", () => {
+            selected = index;
+            resetBattle();
+            renderRobots();
+            updatePlayer();
+        });
+
+        robotGrid.appendChild(card);
+    });
+}
+
+function updatePlayer() {
+    const robot = robots[selected];
+
+    playerHealth = robot.hp;
+
+    document.getElementById("playerName").textContent = robot.name;
+    document.getElementById("playerIcon").textContent = robot.icon;
+
+    updateHealth();
+}
+
+function updateHealth() {
+    const robot = robots[selected];
+
+    document.getElementById("playerHP").style.width =
+        (playerHealth / robot.hp * 100) + "%";
+
+    document.getElementById("enemyHP").style.width =
+        (enemyHealth / 1500 * 100) + "%";
+
+    document.getElementById("playerHealthText").textContent =
+        `${playerHealth} / ${robot.hp} HP`;
+
+    document.getElementById("enemyHealthText").textContent =
+        `${enemyHealth} / 1500 HP`;
+}
+
+function startBattle() {
+    if (playing) return;
+
+    if (finished) resetBattle();
+
+    playing = true;
+
+    document.getElementById("message").textContent =
+        "BATTLE STARTED! ATTACK THE ENEMY!";
+}
+
+function attack() {
+    if (!playing || finished) {
+        document.getElementById("message").textContent =
+            "PLEASE START THE BATTLE FIRST!";
+        return;
+    }
+
+    const robot = robots[selected];
+
+    const damage = Math.floor(robot.damage *
+        (0.8 + Math.random() * 0.4));
+
+    enemyHealth = Math.max(0, enemyHealth - damage);
+
+    if (enemyHealth <= 0) {
+        updateHealth();
+        finishBattle(true);
+        return;
+    }
+
+    const enemyDamage = Math.floor(80 + Math.random() * 100);
+
+    playerHealth = Math.max(0, playerHealth - enemyDamage);
+
+    updateHealth();
+
+    document.getElementById("message").textContent =
+        `${robot.name} DEALT ${damage} DAMAGE! ENEMY HIT BACK ${enemyDamage}!`;
+
+    if (playerHealth <= 0) {
+        finishBattle(false);
+    }
+}
+
+function finishBattle(won) {
+    playing = false;
+    finished = true;
+
+    if (won) {
+        wins++;
+        document.getElementById("wins").textContent = wins;
+
+        document.getElementById("message").textContent =
+            "🏆 VICTORY! ENEMY ROBOT DESTROYED!";
+    } else {
+        document.getElementById("message").textContent =
+            "DEFEAT! YOUR ROBOT HAS BEEN DISABLED.";
+    }
+}
+
+function resetBattle() {
+    playerHealth = robots[selected].hp;
+    enemyHealth = 1500;
+    playing = false;
+    finished = false;
+
+    document.getElementById("message").textContent =
+        "SELECT START BATTLE TO FIGHT AGAIN.";
+
+    updateHealth();
+}
+
+renderRobots();
+updatePlayer();
