@@ -1,67 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WAR ROBOTS | ELITE</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-<header>
-  <h2>WAR ROBOTS</h2>
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#robots">ROBOTS</a>
-    <a href="#about">ABOUT</a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <div class="content">
-    <h1>ENTER THE BATTLEFIELD</h1>
-    <p>CONTROL YOUR ROBOT. DOMINATE THE BATTLE.</p>
-    <a href="#robots" class="btn">EXPLORE ROBOTS</a>
-  </div>
-</section>
-
-<section id="robots" class="robots">
-  <h2>LEGENDARY ROBOTS</h2>
-
-  <div class="cards">
-    <div class="card">
-      <img src="https://placehold.co/400x250/151515/ffffff?text=ROBOT+01">
-      <h3>TITAN ROBOT</h3>
-      <p>Powerful battlefield machine.</p>
-    </div>
-
-    <div class="card">
-      <img src="https://placehold.co/400x250/151515/ffffff?text=ROBOT+02">
-      <h3>HEAVY ROBOT</h3>
-      <p>Strong armor and defense.</p>
-    </div>
-
-    <div class="card">
-      <img src="https://placehold.co/400x250/151515/ffffff?text=ROBOT+03">
-      <h3>ASSAULT ROBOT</h3>
-      <p>Fast and powerful attack.</p>
-    </div>
-  </div>
-</section>
-
-<section id="about" class="about">
-  <h2>ABOUT WAR ROBOTS</h2>
-  <p>Welcome to the world of giant robot battles.</p>
-</section>
-
-<footer>
-  <p>WAR ROBOTS FAN WEBSITE © 2026</p>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
-<div class="cards">
 
   <div class="card">
     <img src="images/robot1.jpg" alt="Robot 1">
@@ -78,19 +15,126 @@
     <h3>ROBOT 03</h3>
   </div>
 
-  <div class="card">
-    <img src="images/robot4.jpg" alt="Robot 4">
-    <h3>ROBOT 04</h3>
-  </div>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAR ROBOTS | Mech Warfare</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <div class="card">
-    <img src="images/robot5.jpg" alt="Robot 5">
-    <h3>ROBOT 05</h3>
-  </div>
+<header>
+    <a class="logo" href="#home">WAR<span>ROBOTS</span></a>
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#robots">ROBOTS</a>
+        <a href="#weapons">WEAPONS</a>
+        <a href="#battle">BATTLE</a>
+    </nav>
+</header>
 
-  <div class="card">
-    <img src="images/robot6.jpg" alt="Robot 6">
-    <h3>ROBOT 06</h3>
-  </div>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">MECH WARFARE SYSTEM</span>
+        <h1>ENTER THE<br><span>BATTLEFIELD</span></h1>
+        <p>
+            Build your ultimate war machine.
+            Choose your robot, equip your weapons,
+            and dominate the battlefield.
+        </p>
+        <a href="#robots" class="main-btn">EXPLORE ROBOTS ↗</a>
+    </div>
+    <div class="hero-label">CLASSIFIED / PROJECT 2026</div>
+</section>
 
-</div>
+<section id="robots">
+    <div class="section-heading">
+        <span>01 / ROBOT COLLECTION</span>
+        <h2>CHOOSE YOUR MACHINE</h2>
+        <p>Select your combat robot.</p>
+    </div>
+
+    <div class="robot-grid" id="robotGrid"></div>
+</section>
+
+<section id="weapons" class="weapons-section">
+    <div class="section-heading">
+        <span>02 / ARMAMENT</span>
+        <h2>WEAPON SYSTEMS</h2>
+        <p>Explore the power of advanced weaponry.</p>
+    </div>
+
+    <div class="weapon-grid">
+        <div class="weapon-card">
+            <div class="weapon-icon">🔫</div>
+            <h3>ENERGY CANNON</h3>
+            <p>Advanced energy-based weapon.</p>
+        </div>
+        <div class="weapon-card">
+            <div class="weapon-icon">🚀</div>
+            <h3>ROCKET LAUNCHER</h3>
+            <p>Long-range explosive simulation.</p>
+        </div>
+        <div class="weapon-card">
+            <div class="weapon-icon">⚡</div>
+            <h3>PLASMA BLASTER</h3>
+            <p>High-energy combat system.</p>
+        </div>
+    </div>
+</section>
+
+<section id="battle">
+    <div class="section-heading">
+        <span>03 / COMBAT ZONE</span>
+        <h2>BATTLE ARENA</h2>
+        <p>Test your robot in a simulated battle.</p>
+    </div>
+
+    <div class="arena">
+        <div class="arena-title">LIVE COMBAT SIMULATION</div>
+
+        <div class="battle-grid">
+            <div class="fighter">
+                <h3>YOUR ROBOT</h3>
+                <div class="fighter-icon" id="playerIcon">🤖</div>
+                <h3 id="playerName">TITAN</h3>
+                <div class="health"><div id="playerHP"></div></div>
+                <p id="playerHealthText">1500 / 1500 HP</p>
+            </div>
+
+            <div class="versus">VS</div>
+
+            <div class="fighter">
+                <h3>ENEMY ROBOT</h3>
+                <div class="fighter-icon">👾</div>
+                <h3>DESTROYER</h3>
+                <div class="health enemy"><div id="enemyHP"></div></div>
+                <p id="enemyHealthText">1500 / 1500 HP</p>
+            </div>
+        </div>
+
+        <div class="message" id="message">
+            SELECT YOUR ROBOT AND START BATTLE
+        </div>
+
+        <div class="battle-controls">
+            <button class="main-btn" onclick="startBattle()">START BATTLE</button>
+            <button class="attack-btn" onclick="attack()">⚡ ATTACK</button>
+            <button class="reset-btn" onclick="resetBattle()">RESET</button>
+        </div>
+
+        <div class="score">VICTORIES: <span id="wins">0</span></div>
+    </div>
+</section>
+
+<footer>
+    <h2>WAR<span>ROBOTS</span></h2>
+    <p>FAN-MADE PROJECT | MECH WARFARE EXPERIENCE</p>
+    <p>© 2026 ALL RIGHTS RESERVED</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
